@@ -16,8 +16,14 @@ public class TicTacToe {
 
     int slot = getUserSlot();
     System.out.println("Slot entered: " + slot);
-    System.out.println("Row: " + getRowFromSlot(slot));
-    System.out.println("Column: " + getColFromSlot(slot));
+
+    int row = getRowFromSlot(slot);
+    int col = getColFromSlot(slot);
+
+    System.out.println("Row: " + row);
+    System.out.println("Column: " + col);
+
+    System.out.println("Is the move valid? " + isValidMove(row, col));
   }
 
   static void initializeBoard() {
@@ -83,5 +89,13 @@ public class TicTacToe {
 
   static int getColFromSlot(int slot) {
     return (int) ((slot - 1) % 3);
+  }
+
+  static boolean isValidMove(int row, int col) {
+    if (board[row][col] == '-') {
+      board[row][col] = humanSymbol; // This line of code is temporary for debugging purpose.
+      return true;
+    }
+    return false;
   }
 }
