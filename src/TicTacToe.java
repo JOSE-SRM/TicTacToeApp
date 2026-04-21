@@ -16,7 +16,8 @@ public class TicTacToe {
 
     int slot = getUserSlot();
     System.out.println("Slot entered: " + slot);
-
+    System.out.println("Row: " + getRowFromSlot(slot));
+    System.out.println("Column: " + getColFromSlot(slot));
   }
 
   static void initializeBoard() {
@@ -38,6 +39,7 @@ public class TicTacToe {
       System.out.print("\n");
       System.out.println("-------------");
     }
+    System.out.println("\n");
   }
 
   static void tossAndAssignSymbols() {
@@ -57,7 +59,7 @@ public class TicTacToe {
     System.out.println("The first player is: " + ((humanSymbol == 'X') ? "Human" : "Computer"));
     System.out.println("The symbol for the human player is : " + humanSymbol);
     System.out.println("The symbol for the computer is : " + computerSymbol);
-    System.out.println("----------------");
+    System.out.println("----------------" + "\n");
   }
 
   static int getUserSlot() {
@@ -73,5 +75,13 @@ public class TicTacToe {
     }
     input.close();
     return slotNumber;
+  }
+
+  static int getRowFromSlot(int slot) {
+    return (int) ((slot - 1) / 3);
+  }
+
+  static int getColFromSlot(int slot) {
+    return (int) ((slot - 1) % 3);
   }
 }
