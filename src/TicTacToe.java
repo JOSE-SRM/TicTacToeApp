@@ -7,27 +7,34 @@ public class TicTacToe {
   static boolean isHumanTurn;
   static char humanSymbol;
   static char computerSymbol;
+  static boolean gameOver = false;
 
   public static void main(String[] args) {
     initializeBoard();
-    printBoard();
     tossAndAssignSymbols();
     displayTossResult();
 
-    int slot = getUserSlot();
-    System.out.println("Slot entered: " + slot);
+    while (!gameOver) {
+      printBoard();
 
-    int row = getRowFromSlot(slot);
-    int col = getColFromSlot(slot);
+      if (isHumanTurn) {
+        System.out.println("\n--- Human Turn ---");
+        int slot = getUserSlot();
+        int row = getRowFromSlot(slot);
+        int col = getColFromSlot(slot);
 
-    System.out.println("Row: " + row);
-    System.out.println("Column: " + col);
+        if (isValidMove(row, col)) {
+          placeMove(row, col, humanSymbol);
+          isHumanTurn = false;        } else {
+          System.out.println("Invalid move! Try again.");
+        }
+      } else {
+        System.out.println("\n--- Computer Turn ---");
+        computerMove();
+        isHumanTurn = true;
+      }
 
-    System.out.println("Is the move valid? " + isValidMove(row, col));
-
-    placeMove(row, col, humanSymbol);
-    System.out.println("Player placed " + humanSymbol + " in slot " + slot);
-    computerMove();
+    }
   }
 
   static void initializeBoard() {
@@ -83,7 +90,6 @@ public class TicTacToe {
         System.out.println("Enter a valid slot number (1-9): ");
       }
     }
-    input.close();
     return slotNumber;
   }
 
@@ -97,7 +103,6 @@ public class TicTacToe {
 
   static boolean isValidMove(int row, int col) {
     if (board[row][col] == '-') {
-      board[row][col] = humanSymbol; // This line of code is temporary for debugging purpose.
       return true;
     }
     return false;
@@ -123,4 +128,5 @@ public class TicTacToe {
       }
     }
   }
+
 }
