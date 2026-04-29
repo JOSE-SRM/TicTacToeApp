@@ -16,24 +16,35 @@ public class TicTacToe {
 
     while (!gameOver) {
       printBoard();
+      char currentSymbol = isHumanTurn ? humanSymbol : computerSymbol;
 
       if (isHumanTurn) {
-        System.out.println("\n--- Human Turn ---");
+        System.out.println("\n--- Human Turn (" + humanSymbol + ") ---");
         int slot = getUserSlot();
         int row = getRowFromSlot(slot);
         int col = getColFromSlot(slot);
 
         if (isValidMove(row, col)) {
           placeMove(row, col, humanSymbol);
-          isHumanTurn = false;        } else {
+          if (hasWon(humanSymbol)) {
+            printBoard();
+            System.out.println("Congratulations! You won!");
+            gameOver = true;
+          }
+          isHumanTurn = false;
+        } else {
           System.out.println("Invalid move! Try again.");
         }
       } else {
-        System.out.println("\n--- Computer Turn ---");
+        System.out.println("\n--- Computer Turn (" + computerSymbol + ") ---");
         computerMove();
+        if (hasWon(computerSymbol)) {
+          printBoard();
+          System.out.println("Computer wins! Better luck next time.");
+          gameOver = true;
+        }
         isHumanTurn = true;
       }
-
     }
   }
 
@@ -65,6 +76,7 @@ public class TicTacToe {
     if (player == 1) {
       humanSymbol = 'X';
       computerSymbol = 'O';
+      isHumanTurn = true;
     } else {
       humanSymbol = 'O';
       computerSymbol = 'X';
@@ -129,4 +141,19 @@ public class TicTacToe {
     }
   }
 
+  static boolean hasWon(char symbol) {
+    // Check Rows and Columns
+    for (int i = 0; i < 3; i++) {
+      if ((board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) ||
+          (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)) {
+        return true;
+      }
+    }
+    // Check Diagonals
+    if ((board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
+        (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)) {
+      return true;
+    }
+    return false;
+  }
 }
