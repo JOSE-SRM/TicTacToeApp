@@ -24,6 +24,9 @@ public class TicTacToe {
     System.out.println("Column: " + col);
 
     System.out.println("Is the move valid? " + isValidMove(row, col));
+
+    placeMove(row, col, 'X');
+    System.out.println(board[row][col]);
   }
 
   static void initializeBoard() {
@@ -97,5 +100,9 @@ public class TicTacToe {
       return true;
     }
     return false;
+  }
+
+  static void placeMove(int row, int col, char symbol) {
+    board[row][col] = symbol;
   }
 }
