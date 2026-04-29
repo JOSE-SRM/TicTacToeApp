@@ -25,8 +25,9 @@ public class TicTacToe {
 
     System.out.println("Is the move valid? " + isValidMove(row, col));
 
-    placeMove(row, col, 'X');
-    System.out.println(board[row][col]);
+    placeMove(row, col, humanSymbol);
+    System.out.println("Player placed " + humanSymbol + " in slot " + slot);
+    computerMove();
   }
 
   static void initializeBoard() {
@@ -104,5 +105,22 @@ public class TicTacToe {
 
   static void placeMove(int row, int col, char symbol) {
     board[row][col] = symbol;
+  }
+
+  static void computerMove() {
+    Random random = new Random();
+    boolean moved = false;
+
+    while (!moved) {
+      int slot = random.nextInt(9) + 1;
+      int row = getRowFromSlot(slot);
+      int col = getColFromSlot(slot);
+
+      if (isValidMove(row, col)) {
+        placeMove(row, col, computerSymbol);
+        System.out.println("Computer placed " + computerSymbol + " in slot " + slot);
+        moved = true;
+      }
+    }
   }
 }
